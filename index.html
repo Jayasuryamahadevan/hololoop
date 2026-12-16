@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b0d12">
+  <title>Maily · Open Tracking Lab</title>
+  <style>
+    :root{color-scheme:dark;font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#0b0d12;color:#f4f5f7}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:28px;background:radial-gradient(ellipse at 50% -20%,#243044 0,transparent 55%),#0b0d12}
+    main{width:min(720px,100%);border:1px solid #252b36;border-radius:20px;padding:clamp(24px,5vw,48px);background:#11151d;box-shadow:0 24px 90px #0008}
+    .eyebrow{color:#93a4bd;font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+    h1{font-size:clamp(32px,6vw,54px);letter-spacing:-.05em;line-height:1.02;margin:18px 0}
+    p{color:#aeb8c7;line-height:1.7}.status{display:inline-flex;align-items:center;gap:9px;border:1px solid #285440;background:#10251c;color:#9ce2b8;border-radius:999px;padding:8px 12px;font-size:13px}
+    .dot{width:7px;height:7px;border-radius:50%;background:#5dd38a}
+    code{display:block;overflow-wrap:anywhere;background:#090c11;border:1px solid #28303c;padding:16px;border-radius:10px;color:#c7d6ed;font-size:13px;line-height:1.6}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}.tile{border:1px solid #252b36;border-radius:12px;padding:16px}.tile b{display:block;margin-bottom:6px}.tile span{color:#9da9b9;font-size:13px;line-height:1.5}
+    footer{margin-top:28px;color:#667386;font-size:12px}@media(max-width:540px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Maily / Instrumentation Lab</div>
+  <h1>Email open<br>tracking, isolated.</h1>
+  <p>A minimal proof of concept for the same mechanism used by email platforms: a unique, invisible 1×1 GIF requested when a message is opened and its images are loaded.</p>
+  <div class="status"><span class="dot"></span> Tracking endpoint configured</div>
+  <div style="margin-top:28px">
+    <p><strong>Test pixel URL</strong></p>
+    <code id="pixel-url"></code>
+  </div>
+  <div class="grid">
+    <div class="tile"><b>Signal</b><span>Each request logs a tracking ID, timestamp, user-agent and referrer.</span></div>
+    <div class="tile"><b>Limit</b><span>Image proxies, privacy protection and security scanners can trigger requests without a human reading the email.</span></div>
+  </div>
+  <footer>Proof of concept only · Events are visible in Netlify Function logs; no persistent analytics database is configured.</footer>
+  <img id="tracking-pixel" width="1" height="1" alt="" style="position:absolute;left:-9999px">
+</main>
+<script>
+  const pixel = new URL('/.netlify/functions/open?id=browser-demo-' + crypto.randomUUID(), location.origin);
+  document.querySelector('#pixel-url').textContent = pixel.href;
+  document.querySelector('#tracking-pixel').src = pixel.href;
+</script>
+</body>
+</html>
